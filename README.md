@@ -1,11 +1,12 @@
 # Student Management System
 
-A REST API-based Student Management System built using **Python, FastAPI, SQLAlchemy, and MySQL**.
+A full-stack Student Management System built using **Python, FastAPI, SQLAlchemy, MySQL, HTML, CSS, JavaScript, and Bootstrap 5**.
 
-This project provides APIs to manage student and course records, including creating, retrieving, updating, deleting, searching, and filtering student information.
+The application allows users to manage student and course records through a web-based dashboard connected to a REST API.
 
 ## Technologies Used
 
+### Backend
 - Python 3.13
 - FastAPI
 - SQLAlchemy
@@ -14,30 +15,48 @@ This project provides APIs to manage student and course records, including creat
 - Pydantic
 - Uvicorn
 
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap 5
+
+### Tools
+- Visual Studio Code
+- MySQL Workbench
+- Git and GitHub
+- Swagger UI
+
 ## Features
 
+### Dashboard
+- Display total number of students
+- Display total number of courses
+- Show recently added students
+
 ### Student Management
-- Create new student records
-- Retrieve all students
+- Add new student records
+- View all students
 - Retrieve a student by ID
 - Update student information
 - Delete student records
-- Search students by name and course
-- Pagination and sorting
+- Search students by name
+- Filter students by course
+- Pagination and sorting support in the backend
 
 ### Course Management
-- Create new courses
-- Retrieve all courses
+- Add new courses
+- View all courses
 - Retrieve a course by ID
 - Update course information
 - Delete courses
-- Retrieve students enrolled in a particular course
+- View students enrolled in a particular course
 - Display course details with associated students
 
 ### Database Features
 - MySQL database integration
 - SQLAlchemy ORM
-- Foreign key relationship between students and courses
+- Foreign key relationships between students and courses
 - Data validation using Pydantic
 - Prevention of deleting courses that have enrolled students
 
@@ -58,6 +77,13 @@ student_management_system/
 │       ├── __init__.py
 │       ├── students.py
 │       └── courses.py
+│
+├── frontend/
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── app.js
 │
 ├── create_tables.py
 ├── test_connection.py
@@ -100,9 +126,9 @@ For Windows PowerShell:
 pip install -r requirements.txt
 ```
 
-### 6. Configure MySQL Database
+### 6. Configure the MySQL Database
 
-Create a MySQL database named:
+Create a database named:
 
 ```sql
 CREATE DATABASE student_management_db;
@@ -112,13 +138,13 @@ Create a `.env` file in the project root directory and configure your database c
 
 ```env
 DB_HOST=localhost
-DB_PORT=3306
+DB_PORT=3307
 DB_USER=your_mysql_username
 DB_PASSWORD=your_mysql_password
 DB_NAME=student_management_db
 ```
 
-Replace the values with your own MySQL configuration.
+Replace the values with your own MySQL configuration. If your MySQL server uses a different port, update `DB_PORT` accordingly.
 
 **Important:** Never upload your `.env` file or database credentials to GitHub.
 
@@ -130,23 +156,49 @@ Run:
 python create_tables.py
 ```
 
-### 8. Start the FastAPI Server
+### 8. Start the FastAPI Backend
+
+Run:
 
 ```bash
 python -m uvicorn app.main:app --reload
 ```
 
+The backend will be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+### 9. Launch the Frontend
+
+Open the project in Visual Studio Code.
+
+Open `frontend/index.html` using the **Live Server** extension.
+
+The frontend will open in your browser, usually at:
+
+```text
+http://127.0.0.1:5500/frontend/
+```
+
+Make sure the FastAPI backend is running while using the frontend.
+
 ## API Documentation
 
-After starting the server, open:
+After starting the backend, access the interactive API documentation:
 
-**Swagger UI:**
+**Swagger UI**
 
+```text
 http://127.0.0.1:8000/docs
+```
 
-**ReDoc:**
+**ReDoc**
 
+```text
 http://127.0.0.1:8000/redoc
+```
 
 ## API Endpoints
 
@@ -182,6 +234,8 @@ Through this project, I gained practical experience in:
 - Implementing CRUD operations
 - Managing database relationships using foreign keys
 - Validating API request data using Pydantic
+- Connecting a frontend to a backend API
+- Using JavaScript to interact with REST APIs
 - Testing APIs using Swagger UI
 - Using Git and GitHub for version control
 
@@ -193,4 +247,4 @@ GitHub: [Sahiljais07](https://github.com/Sahiljais07)
 
 ---
 
-*This project was developed as a practical backend development project to strengthen my Python, API development, and database management skills.*
+*This project was developed as a practical full-stack application to strengthen my Python backend development, API development, frontend integration, and database management skills.*
